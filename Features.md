@@ -6,6 +6,6 @@
 * Ordering
 * Rating
 
-# Admin interface
+## Admin interface
 
 # Bitcoin (Multisig & BIP32)
