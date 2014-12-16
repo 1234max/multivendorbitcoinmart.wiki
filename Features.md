@@ -3,6 +3,7 @@
 SCAM provides a basic set of marketplace features that allows vendors to sell their products and buyers to buy them:  
 
 **Registration, Profile & Login**
+![SCAM listings](https://github.com/MatthiasWinzeler/scam/wiki/images/scam.png)
 * Users sign up with a username, password and profile PIN (2FA to protect sensitive actions inside the market place)
 * Users log in by entering username, password and solving a captcha
 * Users can edit their passwords/profile PIN, define a PGP public key and a BIP32 key in their profile
@@ -14,10 +15,12 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * Before he can create listings, he needs to set his BIP32 bitcoin key (see further below)
 
 **Products & shipping options**
+![SCAM listings](https://github.com/MatthiasWinzeler/scam/wiki/images/products.png)
 * Before creating products, a vendor needs to create at least one shipping option (with name & price)
 * He creates products (with name, description, price, image, shipping options, ...) that are hidden (only accessible with URL) or displayed immediately in the public listing.
 
 **Order lifecycle**
+![SCAM listings](https://github.com/MatthiasWinzeler/scam/wiki/images/orders.png)
 * Buyers see all public listings on the frontpage and can sort & filter the products (searchable by 'tags' that can be defined on products)
 * Buyers can see the rating & feedbacks of vendors on the vendor pages
 * Before a buyer can order products, he needs to define a BIP32 public key in his profile (see further below)
