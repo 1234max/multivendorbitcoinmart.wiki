@@ -11,17 +11,23 @@ Use **phpbrew** to compile the packages (on a different system, you wouldn't wan
 * [Secure your MySQL installation](http://dev.mysql.com/doc/refman/5.0/en/mysql-secure-installation.html)
 
 ## ImageMagick
-Run as different user
+Currently, the application invokes ImageMagick binaries directly as the same user (used for file upload and captcha generation). For higher security, consider modify the source ([File upload](https://github.com/MatthiasWinzeler/scam/blob/master/app/controller/products.php#L208), [Captchas](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/captcha.php#L110)) to invoke the commands as a different user with less privileges.
 
 ## PGP
-Concurrency
+The used GnuPG-Library for PHP uses the current user's keyring for its actions. To make sure we always have a prishtine keyring, prior to every action a new keyring is created in `sys_get_tempdir()`. Although there is a locking mechanism implemented, it should be tested before for any concurrency issues ([Source](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/concurrentPgp.php)).
 
-## Tor & VPN
+## Tor hidden service
+The application was never tested to serve as a hidden service (although it should work fine). 
+Since running a hidden service requires an entirely different set of security mechanisms, only use it as a hidden service if you now what you're doing. Otherwise, it will quickly lower the security of the whole marketplace. 
 
 ## Bitcoin daemon
+SCAM was developed using the bitcoin daemon locally. You do not want to do that (at least not because it's possible to correlate the uptime of the web page and the bitcoin peer). We don't have any experience with it and do not know the optimal solution, but such an architecture must be well-thought-out to not defeat the security of the complete system.
 
 # ToDo
+Some features are missing and should be implemented before being production-ready:
+
 * Bitcoind alert
+
 * PGP-Auth
 * Commissions & setup fees
 * Payout-Addresses
