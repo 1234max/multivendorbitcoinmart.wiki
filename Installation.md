@@ -15,7 +15,6 @@ Concurrency
 ## Tor & VPN
 
 ## Bitcoin daemon
-## Other OPSEC
 
 # ToDo
 * Bitcoind alert
