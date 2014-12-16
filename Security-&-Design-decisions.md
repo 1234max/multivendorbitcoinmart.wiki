@@ -2,7 +2,7 @@
 
 # No Javascript
 
-# Hiding sensistive data
+# Hiding sensitive data
 Ref to OWASP
 - Passwords
 - PKs
