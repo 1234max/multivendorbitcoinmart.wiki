@@ -36,5 +36,14 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * 14 days after completion of the order, the order can be deleted.
 
 ## Admin interface
+* Admin users log in using a challenge-response authentication by signing a random message with a bitcoin private key, whose public key is stored in the store database (using `set-admin`)
+* Admins see the open disputes (that either buyer or vendor has raised during the order lifecycle) and solve them by...
+* ... discussing the dispute by leaving messages (same as buyer/vendor can)
+* ... crafting a new transaction that pays a certain amount to buyer & vendor
 
-# Bitcoin (Multisig & BIP32)
+# Bitcoin integration
+SCAM integrates bitcoin payments using multisig transactions so that bitcoin funds never have to be stored on the market place (no live wallet needed). It further facilitates & secures shopping by integrating [BIP32 hierarchical keys](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki).
+
+## Multisig transactions
+
+## BIP32 hierarchical keys
