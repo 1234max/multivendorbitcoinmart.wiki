@@ -1,1 +1,11 @@
-Features
+
+# Marketplace features
+* Registration & Login
+* Become vendor
+* Products & Shipping Options
+* Ordering
+* Rating
+
+# Admin interface
+
+# Bitcoin (Multisig & BIP32)
