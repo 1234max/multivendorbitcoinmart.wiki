@@ -12,7 +12,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * Every user without current orders is allowed to become a vendor
 * For now, no setup fee for vendors is in place, but could be easily added. 
 * If the user has defined a PGP key (required for vendors), he can upgrade his profile by clicking 'become a vendor'
-* Before he can create listings, he needs to set his BIP32 bitcoin key (see further below)
+* Before he can create listings, he needs to set his BIP32 bitcoin key (see [[BIP32 hierarchical keys|Features#bip32-hierarchical-keys]])
 
 **Products & shipping options**
 ![SCAM listings](https://github.com/MatthiasWinzeler/scam/wiki/images/products.png)
@@ -23,7 +23,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 ![SCAM listings](https://github.com/MatthiasWinzeler/scam/wiki/images/order.png)
 * Buyers see all public listings on the frontpage and can sort & filter the products (searchable by 'tags' that can be defined on products)
 * Buyers can see the rating & feedbacks of vendors on the vendor pages
-* Before a buyer can order products, he needs to define a BIP32 public key in his profile (see further below)
+* Before a buyer can order products, he needs to define a BIP32 public key in his profile (see [[BIP32 hierarchical keys|Features#bip32-hierarchical-keys]])
 * If a buyer decides to order a product, an unconfirmed order (product, shipping option & amount) is created
 * Buyer confirms this order by entering the shipping info (which is encrypted with the vendor's public key on the server side), a bitcoin refund address (only used for disputes) and his profile pin
 * The vendor receives the confirmed order and decides if he's able to fulfill it. No up-front ("finalize early") payments are possible at the moment, we always use full escrow.
@@ -32,7 +32,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * The buyer now pays the required funds on the multisig address. SCAM automatically picks up the payments  and sets the order to 'paid'
 * The vendor now ships the goods and marks the order as 'shipped' by (offline) signing the multisig transaction with its private key. The shipping info is wiped at this moment.
 * The buyer receives the goods and marks the order as 'received' by (offline) signing and broadcasting the transaction. SCAM automatically picks up the transaction and releases the funds to the vendor.
-* As soon as the order is paid, one of the parties can raise a dispute that an admin has to resolve (see Admin interface below)
+* As soon as the order is paid, one of the parties can raise a dispute that an admin has to resolve (see [[Admin interface|Features#admin-interface]])
 
 **Rating & Wiping**
 * After an order is completed, the buyer has the possibility to rate the vendor (1-5) and leave an optional comment (buyer rating is not implemented)
