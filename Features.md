@@ -26,7 +26,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * The vendor receives the confirmed order and decides if he's able to fulfill it. No up-front ("finalize early") payments are possible at the moment, we always use full escrow.
 * The vendor either accepts it (entering a payout address) or declines it (with an additional message), both with entering the profile PIN.
 * If accepted, a bitcoin multisig transaction for buyer, vendor and admin (2 of 3) is created for the order
-* The buyer now pays the required funds on the multisig address. SCAM automatically picks up the payments (is notified by `bitcoind` for new bitcoin transactions) and sets the order to 'paid'
+* The buyer now pays the required funds on the multisig address. SCAM automatically picks up the payments  and sets the order to 'paid'
 * The vendor now ships the goods and marks the order as 'shipped' by (offline) signing the multisig transaction with its private key. The shipping info is wiped at this moment.
 * The buyer receives the goods and marks the order as 'received' by (offline) signing and broadcasting the transaction. SCAM automatically picks up the transaction and releases the funds to the vendor.
 * As soon as the order is paid, one of the parties can raise a dispute that an admin has to resolve (see Admin interface below)
@@ -45,5 +45,13 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 SCAM integrates bitcoin payments using multisig transactions so that bitcoin funds never have to be stored on the market place (no live wallet needed). It further facilitates & secures shopping by integrating [BIP32 hierarchical keys](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki).
 
 ## Multisig transactions
+* As soon an order is accepted by both parties, SCAM creates a [2-of-3 multisig address](https://bitcoin.org/en/developer-guide#contracts) with the public keys of buyer, vendor & admin.
+* Funds paid on this multisig address can only be released if 2 of the 3 parties (vendor, buyer or admin) sign a transaction using these funds.
+* The buyer pays the order costs on this multisig address: *Bitcoins are thus never stored on the market*. Vendor fraud is also harder, since he needs at least one other party to release the funds. 
+* If enough bitcoins are spent to this address - SCAM is notified by `bitcoind` on every transaction in the blockchain - it creates a transaction that use the multisig funds and pays the vendor (and possibly the market admin in the future, but this is not implemented at the moment)
+* The vendor & buyer can sign & broadcast this transaction during the order lifecyle and finish the order.
+* If a party raises a dispute, the admin can craft and sign a new transaction. Only consent of another party is then needed to release the funds.
+* Since SCAM only uses bitcoin protocols, vendor & buyer could even release the funds in case the market goes down.
+* Signing is done *offline* - either by using the bitcoin-qt-Debug-Console or a web wallet like [coinbin]https://coinb.in/#sign. We never store private keys in the market.
 
 ## BIP32 hierarchical keys
