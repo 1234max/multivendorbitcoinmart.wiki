@@ -4,6 +4,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 
 **Registration, Profile & Login**
 * Users sign up with a username, password and profile PIN (2FA to protect sensitive actions inside the market place)
+* Users login by entering username, password and solving a captcha
 * Users can edit their passwords/profile PIN and define PGP public keys in their profile
 
 **Become vendor**
@@ -23,9 +24,16 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * If a buyer decides to order a product, an unconfirmed order (product, shipping option & amount) is created
 * Buyer confirms this order by entering the shipping info (which is encrypted with the vendor's public key on the server side), a bitcoin refund address (only used for disputes) and his profile pin
 * The vendor receives the confirmed order and decides if he's able to fulfill it. No up-front ("finalize early") payments are possible at the moment, we always use full escrow.
-* The vendor either accepts it (entering a payout address) or declines it (with an additional message) with using its profile PIN.
+* The vendor either accepts it (entering a payout address) or declines it (with an additional message), both with entering the profile PIN.
+* If accepted, a bitcoin multisig transaction for buyer, vendor and admin (2 of 3) is created for the order
+* The buyer now pays the required funds on the multisig address. SCAM automatically picks up the payments (is notified by `bitcoind` for new bitcoin transactions) and sets the order to 'paid'
+* The vendor now ships the goods and marks the order as 'shipped' by (offline) signing the multisig transaction with its private key. The shipping info is wiped at this moment.
+* The buyer receives the goods and marks the order as 'received' by (offline) signing and broadcasting the transaction. SCAM automatically picks up the transaction and releases the funds to the vendor.
+* As soon as the order is paid, one of the parties can raise a dispute that an admin has to resolve (see Admin interface below)
 
-**Rating**
+**Rating & Wiping**
+* After an order is completed, the buyer has the possibility to rate the vendor (1-5) and leave an optional comment (buyer rating is not implemented)
+* 14 days after completion of the order, the order can be deleted.
 
 ## Admin interface
 
