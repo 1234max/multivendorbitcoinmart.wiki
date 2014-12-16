@@ -1,6 +1,6 @@
 
 # Marketplace features
-* Registration & Login
+* Registration, Profile & Login
 * Become vendor
 * Products & Shipping Options
 * Ordering
