@@ -57,4 +57,4 @@ SCAM integrates bitcoin payments using multisig transactions so that bitcoin fun
 ## BIP32 hierarchical keys
 Buyers and vendors define a [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) extend public key in their profile. Using hiera
 
-_For now, signing of the transactions must be done with deriving the private key of the used public key first. SCAM helps with pointing out which key in the tree was used. But since most used Wallets like Electrum are only about to start supporting BIP32, a web wallet like [bip32.org](http://bip32.org/) has to be used for this step_.
+_For now, signing of the transactions requires deriving the private key of the used public key first. This must be done manually by the user, since client support of the wallets is not there yet. SCAM helps with pointing out which key in the tree was used. But until the most used Wallets like Electrum starts supporting BIP32, a web wallet like [bip32.org](http://bip32.org/) has to be used for this step_.
