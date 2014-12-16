@@ -4,8 +4,8 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 
 **Registration, Profile & Login**
 * Users sign up with a username, password and profile PIN (2FA to protect sensitive actions inside the market place)
-* Users login by entering username, password and solving a captcha
-* Users can edit their passwords/profile PIN and define PGP public keys in their profile
+* Users log in by entering username, password and solving a captcha
+* Users can edit their passwords/profile PIN, define a PGP public key and a BIP32 key in their profile
 
 **Become vendor**
 * Every user without current orders is allowed to become a vendor
