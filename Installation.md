@@ -24,11 +24,10 @@ Since running a hidden service requires an entirely different set of security me
 SCAM was developed using the bitcoin daemon locally. You do not want to do that (at least not because it's possible to correlate the uptime of the web page and the bitcoin peer). We don't have any experience with it and do not know the optimal solution, but such an architecture must be well-thought-out to not defeat the security of the complete system.
 
 # ToDo
-Some features are missing and should be implemented before being production-ready:
+Some features are missing and should be implemented before going productive:
 
-* Bitcoind alert
-
-* PGP-Auth
-* Commissions & setup fees
-* Payout-Addresses
-* Multiple admin accounts
+* Implement the **bitcoind alert** hook ([Bitcoin wiki](https://en.bitcoin.it/wiki/Alerts)): It should set the marketplace in maintenance mode that could be reenabled by admins only.
+* **PGP-Auth**: Once the user has defined a PGP public key (already implemented), the login system could easily be extended to offer optional PGP auth to end users
+* **Commissions & setup fees**: Neither commissions on orders (complete order price goes to vendor) nor vendor registration fees are implemented, so there is currently no way to make money administrating the market. Starting points to implement fees: [Creation of payout transaction](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/order.php#L343), [Becoming vendor](https://github.com/MatthiasWinzeler/scam/blob/master/app/controller/profile.php#L240)
+* **Payout addresses**: Currently, vendors supply a payout address on each order. It should be possible for vendors to define a pool of payout addresses in their profile or derive payout addresses from a BIP32 key (as soon as it's clear how clients adopt this).
+* **Multiple admin accounts**: Since the admin interface is secured with a single bitcoin public key, multiple admins would have to possess the private key. This could be improved by using a PGP auth with multiple admin public keys stored in the marketplace.
