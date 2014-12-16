@@ -55,8 +55,8 @@ SCAM integrates bitcoin payments using multisig transactions so that bitcoin fun
 * Signing is done *offline* - either by using the bitcoin-qt-Debug-Console or a web wallet like [coinbin](https://coinb.in/#sign). SCAM does not require the user to enter their private keys for obvious security reasons.
 
 ## BIP32 hierarchical keys
-Buyers and vendors define a [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) extended public key in their profile. When a multisig address for a order is created and SCAM needs public keys from vendors, buyers and admin, it uses hierarchical key derivation to generate new child keys from the extended public keys of vendor/buyer/admin.
+Buyers and vendors define a [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) extended public key in their profile. When an order is accepted and SCAM creates a multisig address, it needs public keys from vendors, buyers and admin. It uses hierarchical key derivation to generate new child keys from the extended public keys of vendor/buyer/admin.
 
-This way, public keys are never reused (which is crucible to anonymity) and the parties do not have to manually enter keys on each order. 
+This way, public keys are never reused (which is crucible for anonymity) and the parties do not have to manually enter keys on each order. 
 
 _For now, signing of the transactions requires deriving the private key of the used public key first. This must be done manually by the user, since client support of the wallets is not there yet. SCAM helps with pointing out which key in the tree was used. But until the most used Wallets like Electrum starts supporting BIP32, a web wallet like [bip32.org](http://bip32.org/) has to be used for this step_.
