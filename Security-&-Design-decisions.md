@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # PHP
 Building a dark net web application requires higher security measures than usual web applications: You are exposed to various kinds of (powerful) attackers that operate outside legal jurisdiction.
 
