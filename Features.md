@@ -25,7 +25,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * Buyers can see the rating & feedbacks of vendors on the vendor pages
 * Before a buyer can order products, he needs to define a BIP32 public key in his profile (see [[BIP32 hierarchical keys|Features#bip32-hierarchical-keys]])
 * If a buyer decides to order a product, an unconfirmed order (product, shipping option & amount) is created
-* Buyer confirms this order by entering the shipping info (which is encrypted with the vendor's public key on the server side), a bitcoin refund address (only used for disputes) and his profile pin
+* Buyer confirms this order by entering the shipping info (which is encrypted with the vendor's PGP public key on the server side), a bitcoin refund address (only used for disputes) and his profile pin
 * The vendor receives the confirmed order and decides if he's able to fulfill it. No up-front ("finalize early") payments are possible at the moment, we always use full escrow.
 * The vendor either accepts it (entering a payout address) or declines it (with an additional message), both with entering the profile PIN.
 * If accepted, a bitcoin multisig transaction for buyer, vendor and admin (2 of 3) is created for the order
