@@ -31,7 +31,7 @@ The controllers contain the business logic by using the Model and render a PHP t
 See [Controller class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/controller.php) for further documentation.
 
 ### Model
-![UML diagram of model classes](https://github.com/MatthiasWinzeler/scam/wiki/images/model-diagram.png)
+[![UML diagram of model classes](https://github.com/MatthiasWinzeler/scam/wiki/images/model-diagram.png)](https://github.com/MatthiasWinzeler/scam/wiki/images/model-diagram.png)
 
 Each model subclass corresponds to a database table and contains methods to work in an OOP-manner with the database entries. Database access happens via PDO (Prepared Statements only) and only work with MySQL, since we use some custom functions (RAND, Hashing).
 
