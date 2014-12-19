@@ -83,10 +83,16 @@ Notable examples:
 
 # Bitcoin
 <img align="right" src="https://github.com/MatthiasWinzeler/scam/wiki/images/bitcoin.png" alt="Diagram of SCAM bitcoin integration">
-* `cli.php run`
-* `cli.php block <blockhash>`
-* `jsonrpc`
 
+We integrated bitcoin payments using `bitcoind` that offers two interfaces:
+* the `blocknotify` hook of `bitcoind` runs SCAM's [CLI script `block-notify`](https://github.com/MatthiasWinzeler/scam/blob/master/app/cli.php#L43), whenever a new bitcoin block was seen in the blockchain. SCAM saves all transactions in this block in the database for later processal ([Source](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/bitcoinTransaction.php#L6)).
+* This processal is done periodically via `crond`: Cron invokes SCAM's [CLI script `run`](https://github.com/MatthiasWinzeler/scam/blob/master/app/cli.php#L55), whichs processes all new transactions ([Source](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/bitcoinTransaction.php#L49)) and checks for: 
+   * a payment to a multisig address has been made (order is paid by buyer), 
+   * a payment from the multisig address to the vendor has been made (buyer signed & broadcasted transaction = order is finished)
+* The application uses the `json-rpc` interface of `bitcoind` to:
+   * retrieve all transactions of a newly seen block
+   * create multisig addresses
+   * create transactions
 
 # File upload
 
