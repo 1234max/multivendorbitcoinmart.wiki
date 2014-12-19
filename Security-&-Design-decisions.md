@@ -48,7 +48,7 @@ Developping for the modern web without javascript seems unhandy first, but for S
 To keep the market as user friendly as possible, we use the following strategy for each end user action:
 
 * HTML5 validation on the client side (in Views), for example:
-```
+```html
 <input type="number"
        step="any"
        name="price"
@@ -59,7 +59,7 @@ To keep the market as user friendly as possible, we use the following strategy f
        title="Price in bitcoin">
 ```
 * Server side validation that is very strict and discards each request that did not respect the HTML5 client side validation:
-```
+```php
 public function update() {
   # check for existence & format of input params
   $this->accessDeniedUnless(isset($this->post['code']) && is_string($this->post['code']));
