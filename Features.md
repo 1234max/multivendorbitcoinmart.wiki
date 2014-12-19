@@ -48,7 +48,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 SCAM integrates bitcoin payments using multisig transactions so that bitcoin funds never have to be stored on the market place (no live wallet needed). It further facilitates & secures shopping by integrating [BIP32 hierarchical keys](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki).
 
 ## Multisig transactions
-* As soon an order is accepted by both parties, SCAM creates a [2-of-3 multisig address](https://bitcoin.org/en/developer-guide#contracts) with the public keys of buyer, vendor & admin.
+* As soon as an order is accepted by both parties, SCAM creates a [2-of-3 multisig address](https://bitcoin.org/en/developer-guide#contracts) with the public keys of buyer, vendor & admin.
 * Funds paid on this multisig address can only be released if 2 of the 3 parties (vendor, buyer or admin) sign a transaction using these funds.
 * The buyer pays the order costs on this multisig address: *Bitcoins are thus never stored on the market*. Vendor fraud is also harder, since he needs at least one other party to release the funds. 
 * If enough bitcoins are spent to this address - SCAM is notified by `bitcoind` on every transaction in the blockchain - it creates a transaction that use the multisig funds and pays the vendor (and possibly the market admin in the future, but this is not implemented at the moment)
