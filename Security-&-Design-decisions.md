@@ -79,7 +79,7 @@ For this reasons, we do not only protect sensitive information (like passwords h
 Notable examples: 
 * Products are referenced by a unique code instead of their incrementing ID (needed for hidden products)
 * Vendor pages are referenced by a [hash of their username](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L13) (so they can't influence it)
-* All other primary keys or foreign keys are hidden ([concattenated with a session secret and then hashed](https://github.com/MatthiasWinzeler/scam/blob/eeb5929408e5c6514a1ed96e6fd7d6fdfdf4d679/app/model/shippingOption.php#L22) - this also servers as CSRF protection)
+* All other primary keys or foreign keys are hidden ([concattenated with a session secret and then hashed](https://github.com/MatthiasWinzeler/scam/blob/eeb5929408e5c6514a1ed96e6fd7d6fdfdf4d679/app/model/shippingOption.php#L22) - this also serves as CSRF protection)
 
 # Bitcoin
 <img align="right" src="https://github.com/MatthiasWinzeler/scam/wiki/images/bitcoin.png" alt="Diagram of SCAM bitcoin integration">
