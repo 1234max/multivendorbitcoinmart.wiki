@@ -112,9 +112,9 @@ SCAM uses captchas in two places:
 * Registration (to prevent automatic generation of user accounts)
 * Login (to disallow brute-force attacks on user accounts)
 
-Since ImageMagick was already in place for the image upload, we reused it to generate the captchas ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/captcha.php#L71)).
+Since ImageMagick was already in place for the image upload, we reused it to generate the captchas.
 
-How the captchas are generated:
+How the captchas are generated ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/captcha.php#L71)):
 * Generating a new random captcha code
 * Positioning, skewing & rotating the letters randomly on the image
 * Randomly Distort the image (apply wave, implode & blur)
