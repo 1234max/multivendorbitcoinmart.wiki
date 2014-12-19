@@ -82,10 +82,11 @@ Notable examples:
 * All other primary keys or foreign keys are hidden ([concattenated with a session secret and then hashed](https://github.com/MatthiasWinzeler/scam/blob/eeb5929408e5c6514a1ed96e6fd7d6fdfdf4d679/app/model/shippingOption.php#L22))
 
 # Bitcoin
+<img align="right" src="https://github.com/MatthiasWinzeler/scam/wiki/images/bitcoin.png" alt="Diagram of SCAM bitcoin integration">
 * `cli.php run`
 * `cli.php block <blockhash>`
 * `jsonrpc`
-<img align="right" src="https://github.com/MatthiasWinzeler/scam/wiki/images/bitcoin.png" alt="Diagram of SCAM bitcoin integration">
+
 
 # File upload
 
