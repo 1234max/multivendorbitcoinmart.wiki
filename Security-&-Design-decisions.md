@@ -102,7 +102,7 @@ It allows a user to supply files that are transferred on the webserver's filesys
 SCAM's image upload for products uses the `ImageMagick` library to handle the uploaded files (not ImageMagick PHP extension, but execute the binaries directly) and consists of 4 steps ([Source Code](https://github.com/MatthiasWinzeler/scam/blob/master/app/controller/products.php#L208)):
 
 * File type whitelist using `identify`: Instead of looking at the file extension (easily fakeable) or the user-supplied MIME type (fakeable), we use ImageMagick's `identify` command to guess the file type from the magic byte and allow only JPEGs, PNGs or GIFs.
-* Stripping: Image metadata, that can contain malicious content or identity-revealing EXIF data are removed using ImageMagick's `mogrify -strip` command
+* Stripping: Image metadata (that can contain malicious content) or identity-revealing EXIF data is removed using ImageMagick's `mogrify -strip` command
 * Resize & Convert: The image is resized and converted to JPEG. This re-renders the picture, which removes eventually residing malicious content in the picture. Also, we can always set the MIME type to JPEG when delivering the picture to end users.
 * BLOB in DB: The resulting JPEG is then saved in the database as BLOB. This way, we don't have to worry about the file being accidentally executed.  
 
