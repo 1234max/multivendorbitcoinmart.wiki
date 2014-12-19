@@ -107,7 +107,7 @@ SCAM's image upload for products uses the `ImageMagick` library to handle the up
 * BLOB in DB: The resulting JPEG is then saved in the database as BLOB. This way, we don't have to worry about the file being accidentally executed.  
 
 # Captcha
-![SACM captcha](https://github.com/MatthiasWinzeler/scam/wiki/images/captcha.png)
+![SCAM captcha](https://github.com/MatthiasWinzeler/scam/wiki/images/captcha.png)
 
 SCAM uses captchas in two places:
 * Registration (to prevent automatic generation of user accounts)
@@ -133,6 +133,8 @@ To avoid using a cron that pre-generates captchas, we maintain of [pool of captc
 Using this mechanisms, bots will be able to create 20 captchas at most. After that, they can't generate a new code (and thus create no load) until they solve one from the pool. Regular users won't notice anything (assuming they are able to solve the captchas).
 
 # PGP
+![SCAM PGP pubkey possession](https://github.com/MatthiasWinzeler/scam/wiki/images/key-possession.png)
+
 SCAM uses PGP public keys by integrating PHP's [GnuPG bindings](http://php.net/manual/de/ref.gnupg.php) [[(slightly extended to be used concurrently)|Installation#pgp]].
 
 It is used in the following places:
@@ -145,4 +147,6 @@ It is used in the following places:
 PGP is not implemented, but could be done similar to the check used to prove the key possession ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L128)).
 
 # Admin interface
+![SCAM Admin auth](https://github.com/MatthiasWinzeler/scam/wiki/images/admin-auth.png)
+
 Since bitcoin integration was finished before PGP integration, the authentication for the admin interface is done with signing a message with a bitcoin private key of an address (`bitcoind`'s `signmessage` and `verifymessage` commands) that was defined using `set-admin` during installation.
