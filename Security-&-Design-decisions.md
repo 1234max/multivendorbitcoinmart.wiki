@@ -95,7 +95,11 @@ We integrated bitcoin payments using `bitcoind` that offers two interfaces:
    * create transactions
 
 # File upload
-Intro
+One of the most delicate tasks when programming a secure web application are file uploads: 
+It allows a user to supply files that are transferred on the webserver's filesystem. Implement this mechanism in a secure manner [has many pitfalls](https://www.owasp.org/index.php/Unrestricted_File_Upload).
+
+SCAM's image upload for products uses the `ImageMagick` library to handle the uploaded files (not ImageMagick PHP extension, but execute the binaries directly) and consists of 4 steps:
+ 
 https://github.com/MatthiasWinzeler/scam/blob/master/app/controller/products.php#L208
 ImageMagick
 
