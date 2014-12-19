@@ -30,7 +30,7 @@ SCAM provides a basic set of marketplace features that allows vendors to sell th
 * The vendor either accepts it (entering a payout address) or declines it (with an additional message), both with entering the profile PIN.
 * If accepted, a bitcoin multisig transaction for buyer, vendor and admin (2 of 3) is created for the order
 * The buyer now pays the required funds on the multisig address. SCAM automatically picks up the payments  and sets the order to 'paid'
-* The vendor now ships the goods and marks the order as 'shipped' by (offline) signing the multisig transaction with its private key. The shipping info is wiped at this moment.
+* The vendor now ships the goods and marks the order as 'shipped' by (offline) signing the multisig transaction with its private key. He adds the partially signed transaction to the order. The shipping info is wiped at this moment.
 * The buyer receives the goods and marks the order as 'received' by (offline) signing and broadcasting the transaction. SCAM automatically picks up the transaction and releases the funds to the vendor.
 * As soon as the order is paid, one of the parties can raise a dispute that an admin has to resolve (see [[Admin interface|Features#admin-interface]])
 
