@@ -38,7 +38,7 @@ Each model subclass corresponds to a database table and contains methods to work
 See [Model class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/model.php) for further documentation.
 
 ### View
-[Views](https://github.com/MatthiasWinzeler/scam/tree/master/app/views) are plain (we avoided using a template language to minimize the attack surface) old PHP templates that are rendered by the controller and receive a small set of variables.
+[Views](https://github.com/MatthiasWinzeler/scam/tree/master/app/views) are plain old PHP templates (we avoided using a template language to minimize the attack surface) that are rendered by the controller and receive a small set of variables.
 # No Javascript
 
 # Hiding sensitive data
