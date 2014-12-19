@@ -1,5 +1,5 @@
 # PHP
-Why? -> FW -> evtl. App design?
+## App structure (MVC)
 
 # No Javascript
 
