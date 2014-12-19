@@ -119,8 +119,17 @@ How the captchas are generated ([Source code](https://github.com/MatthiasWinzele
 * Positioning, skewing & rotating the letters randomly on the image
 * Randomly Distort the image (apply wave, implode & blur)
 
-***We are not experts in captcha generation - although above mechanism protect it from basic ocr programs, we assume a skilled attacker could crack the captchas easily. For production use, it should be improved*** (at least some additional lines over the letters should be implemented, to avoid extracting the letters easily).
-* Pool (DoS)
+**We are not experts in captcha generation - although above mechanisms protect it from basic OCR programs, we assume a skilled attacker could crack the captchas easily. For production use, it should be improved** (at least some additional lines over the letters should be implemented, to avoid extracting the letters easily).
+
+## DoS protection
+If we would generate a new captcha on every request, this would make SCAM vulnerable to DoS attacks.
+To avoid using a cron that pre-generates captchas, we maintain of [pool of captchas](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/captcha.php#L10) with a default size of 20:
+* At any time, no more than 20 captchas are in the database
+* On each request, either a new captcha is generated (if the pool is not full) or a random captcha from the pool is taken
+* If the captcha is solved correctly, it will be deleted from the pool
+* If the captcha is not solved correctly, it remains in the pool
+
+Using this mechanisms, bots will be able to create 20 captchas at most. After that, they can't generate a new code (and thus create no load) until they solve one from the pool. Regular users won't notice anything (assuming they are able to solve the captchas).
 
 # PGP
 Where
