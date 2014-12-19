@@ -95,9 +95,26 @@ We integrated bitcoin payments using `bitcoind` that offers two interfaces:
    * create transactions
 
 # File upload
+Intro
+https://github.com/MatthiasWinzeler/scam/blob/master/app/controller/products.php#L208
+ImageMagick
+
+* Check type
+* Strip
+* Resize & Convert
+* BLOB in DB
 
 # Captcha
+Why
+
+* Generation & Hint for Prod
+* Pool (DoS)
 
 # PGP
+Where
+* How: Signed
+* GNUPG -> Issues Prod
 
 # Admin interface
+Why -> issues prod
+How
