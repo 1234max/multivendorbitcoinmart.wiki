@@ -14,7 +14,7 @@ Use **phpbrew** to compile the packages (on a different system, you wouldn't wan
 Currently, the application invokes ImageMagick binaries directly as the same user (used for file upload and captcha generation). For higher security, consider modify the source ([File upload](https://github.com/MatthiasWinzeler/scam/blob/master/app/controller/products.php#L208), [Captchas](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/captcha.php#L110)) to invoke the commands as a different user with less privileges.
 
 ## PGP
-The used GnuPG-Library for PHP uses the current user's keyring for its actions. To make sure we always have a prishtine keyring, prior to every action a new keyring is created in `sys_get_tempdir()`. Although there is a locking mechanism implemented, it should be tested before for any concurrency issues ([Source](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/concurrentPgp.php)).
+The used GnuPG-Library for PHP uses the current user's keyring for its actions. To make sure we always have a pristine keyring, prior to every action a new keyring is created in `sys_get_tempdir()`. Although there is a locking mechanism implemented, it should be tested before for any concurrency issues ([Source](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/concurrentPgp.php)).
 
 ## Tor hidden service
 The application was never tested to serve as a hidden service (although it should work fine). 
