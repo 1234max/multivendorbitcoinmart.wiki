@@ -17,7 +17,7 @@ For SCAM, we avoided third-party frameworks and built the application from scrat
     * PHP has a big community which helps in the adoption of SCAM as an open source project
 
 ## App structure (MVC)
-The foundation of SCAM is our tiny, secure MVC framework. It is heavily inspired by programming techniques found in cutting-edge web framework like Ruby on Rails/Symfony.
+The foundation of SCAM is our tiny, secure MVC framework. It is heavily inspired by programming techniques found in cutting-edge web frameworks like Ruby on Rails/Symfony.
 
 Core and entry point of the application is our [App class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/app.php):
 * Opens the database connection
