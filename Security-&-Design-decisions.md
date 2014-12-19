@@ -1,5 +1,25 @@
 # PHP
+Building a dark net web application requires higher security measures than usual web applications: You are exposed to various kinds of (powerful) attackers that operate outside legal jurisdiction.
+
+For this reason, reusing known components (i.e. web frameworks or parts thereof) is not a good idea: 
+With their big codebase, they show security vulnerabilites [sooner](http://www.cvedetails.com/vulnerability-list/vendor_id-12043/product_id-22568/Rubyonrails-Ruby-On-Rails.html) [or](http://www.cvedetails.com/vulnerability-list/vendor_id-11981/product_id-22402/Sensiolabs-Symfony.html) [later](http://www.cvedetails.com/vulnerability-list/vendor_id-45/product_id-19496/Apache-Myfaces.html). 
+
+For SCAM, we avoided third-party frameworks and built the application from scratch, considering the following options:
+
+* Dynamic languages like **Ruby** would be a good choice concerning productivity and language features, but [show vulnerabilites on a regular basis](https://www.ruby-lang.org/de/security/)
+* Programming a web application in **C** from scratch could be a silver bullet, since we'd have control over every single bit of the application and wouldn't rely on third parties. But this has some disadvantages:
+    * Writing a web application framework in C would require a lot of work: It provides none of the mechanisms for web (HTTP library, server, templating language etc.) which must be written from scratch or reused (and then you lose the 'no external libraries' advantage)
+    * Buffer overflows are an additional security risk
+* So we decided to use a stripped-down **PHP-core** instead of C: 
+    * By using only the language core and needed extensions, we minimize the attack surface and risk for vulnerabilites in those external parts
+    * As a language born for the web, we get stable HTTP libraries, a template language and strong tooling support
+    * The **LAMP** is a stable and thousand times security-proven way to run the code in production
+    * PHP has a big community which helps in the adoption of SCAM as an open source project
+
 ## App structure (MVC)
+The foundation of SCAM is our tiny, secure MVC framework. It is heavily inspired by programming techniques found in cutting-edge web framework like Ruby on Rails/Symfony.
+
+The following figure shows the main components:
 
 # No Javascript
 
