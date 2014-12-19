@@ -14,4 +14,6 @@ Ref to OWASP
 
 # PGP
 
+# Bitcoin
+
 # Admin interface
