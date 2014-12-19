@@ -13,7 +13,7 @@ For SCAM, we avoided third-party frameworks and built the application from scrat
 * So we decided to use a stripped-down **PHP-core** instead of C: 
     * By using only the language core and needed extensions, we minimize the attack surface and risk for vulnerabilites in those external parts
     * As a language born for the web, we get stable HTTP libraries, a template language and strong tooling support
-    * The **LAMP** is a stable and thousand times security-proven way to run the code in production
+    * **LAMP** is a stable and thousand times security-proven way to run the code in production
     * PHP has a big community which helps in the adoption of SCAM as an open source project
 
 ## App structure (MVC)
