@@ -72,7 +72,7 @@ public function update() {
 ```
 
 # Hiding all internals
-Even when web application developpers respect most of the [OWASP guidelines](https://www.owasp.org/index.php/Top_10_2013-Top_10), they are often not so thoroughly when protecting the internal details of their applications. For example, Primary Keys are shown to the end user, what gives an attacker information about the internals (i.e. how old is a record) that are not necessary.
+Even when web application developpers respect most of the [OWASP guidelines](https://www.owasp.org/index.php/Top_10_2013-Top_10), they are often not so thoroughly when protecting the internal details of their applications. For example, primary keys are shown to the end user, which gives an attacker unnecessary informations about the internals (i.e. how old is a record).
 
 For this reasons, we do not only protect sensitive information (like passwords hashed with BCRYPT, using the [backport of the new PHP5.5+ password functions](https://github.com/ircmaxell/password_compat)), but hide all internals to the end user. 
 
