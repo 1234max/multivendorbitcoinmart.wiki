@@ -133,7 +133,7 @@ To avoid using a cron that pre-generates captchas, we maintain of [pool of captc
 Using this mechanisms, bots will be able to create 20 captchas at most. After that, they can't generate a new code (and thus create no load) until they solve one from the pool. Regular users won't notice anything (assuming they are able to solve the captchas).
 
 # PGP
-SCAM uses PGP public keys by integrating PHP's [GnuPG bindings](http://php.net/manual/de/ref.gnupg.php) [(slightly extended to be used concurrently)|Installation#pgp].
+SCAM uses PGP public keys by integrating PHP's [GnuPG bindings](http://php.net/manual/de/ref.gnupg.php) [[(slightly extended to be used concurrently)|Installation#pgp]].
 
 It is used in the following places:
 
@@ -142,8 +142,7 @@ It is used in the following places:
 * The PGP public key is shown on the vendor page
 * The field 'shipping info' is automatically encrypted with the vendor's public key when ordering a product
 
-PGP is not implemented, but could be done similar to the check used to prove the key possession ([Source Code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L128)).
+PGP is not implemented, but could be done similar to the check used to prove the key possession ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L128)).
 
 # Admin interface
-Why -> issues prod
-How
+Since bitcoin integration was finished before PGP integration, the authentication for the admin interface is done with signing a message with a bitcoin private key of an address (`bitcoind`'s `signmessage` and `verifymessage` commands) that was defined using `set-admin` during installation.
