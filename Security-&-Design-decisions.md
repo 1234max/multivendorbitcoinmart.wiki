@@ -93,6 +93,7 @@ We integrated bitcoin payments using `bitcoind` that offers two interfaces:
    * retrieve all transactions of a newly seen block
    * create multisig addresses
    * create transactions
+* To validate [[BIP32|Features#bip32-hierarchical-keys]] extended public keys and derive child keys, [Bitwasp's bitcoin lib](https://github.com/Bit-Wasp/bitcoin-lib-php) is used.
 
 # File upload
 One of the most delicate tasks when programming a secure web application are file uploads: 
