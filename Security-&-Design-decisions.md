@@ -79,7 +79,7 @@ For this reasons, we do not only protect sensitive information (like passwords h
 Notable examples: 
 * Products are referenced by a unique code instead of their incrementing ID (needed for hidden products)
 * Vendor pages are referenced by a [hash of their username](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L13) (so they can't influence it)
-* All other primary keys or foreign keys are hidden ([concattenated with a session secret and then hashed](https://github.com/MatthiasWinzeler/scam/blob/eeb5929408e5c6514a1ed96e6fd7d6fdfdf4d679/app/model/shippingOption.php#L22))
+* All other primary keys or foreign keys are hidden ([concattenated with a session secret and then hashed](https://github.com/MatthiasWinzeler/scam/blob/eeb5929408e5c6514a1ed96e6fd7d6fdfdf4d679/app/model/shippingOption.php#L22) - this also servers as CSRF protection)
 
 # Bitcoin
 <img align="right" src="https://github.com/MatthiasWinzeler/scam/wiki/images/bitcoin.png" alt="Diagram of SCAM bitcoin integration">
@@ -103,12 +103,23 @@ SCAM's image upload for products uses the `ImageMagick` library to handle the up
 * File type whitelist using `identify`: Instead of looking at the file extension (easily fakeable) or the user-supplied MIME type (fakeable), we use ImageMagick's `identify` command to guess the file type from the magic byte and allow only JPEGs, PNGs or GIFs.
 * Stripping: Image metadata, that can contain malicious content or identity-revealing EXIF data are removed using ImageMagick's `mogrify -strip` command
 * Resize & Convert: The image is resized and converted to JPEG. This re-renders the picture, which removes eventually residing malicious content in the picture. Also, we can always set the MIME type to JPEG when delivering the picture to end users.
-* BLOB in DB: The resulting JPEG is then safed in the database as BLOB. This way, we don't have to worry about the file being accidentally executed.  
+* BLOB in DB: The resulting JPEG is then saved in the database as BLOB. This way, we don't have to worry about the file being accidentally executed.  
 
 # Captcha
-Why
+![SACM captcha](https://github.com/MatthiasWinzeler/scam/wiki/images/captcha.png)
 
-* Generation & Hint for Prod
+SCAM uses captchas in two places:
+* Registration (to prevent automatic generation of user accounts)
+* Login (to disallow brute-force attacks on user accounts)
+
+Since ImageMagick was already in place for the image upload, we reused it to generate the captchas ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/captcha.php#L71)).
+
+How the captchas are generated:
+* Generating a new random captcha code
+* Positioning, skewing & rotating the letters randomly on the image
+* Randomly Distort the image (apply wave, implode & blur)
+
+***We are not experts in captcha generation - although above mechanism protect it from basic ocr programs, we assume a skilled attacker could crack the captchas easily. For production use, it should be improved*** (at least some additional lines over the letters should be implemented, to avoid extracting the letters easily).
 * Pool (DoS)
 
 # PGP
