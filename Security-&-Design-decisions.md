@@ -19,8 +19,26 @@ For SCAM, we avoided third-party frameworks and built the application from scrat
 ## App structure (MVC)
 The foundation of SCAM is our tiny, secure MVC framework. It is heavily inspired by programming techniques found in cutting-edge web framework like Ruby on Rails/Symfony.
 
-The following figure shows the main components:
+Core and entry point of the application is our [App class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/app.php):
+* Opens the database connection
+* Checks the URL parameters to a whitelist of routes (controller / action pairs)
+* Dispatches to the controller, runs the action & handles errors
 
+### Controller
+The controllers contain the business logic by using the Model and render a PHP template:
+
+
+See [Controller class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/controller.php) for further documentation.
+
+### Model
+
+
+Each model subclass corresponds to a database table and contains methods to work in an OOP-manner with the database entries. Database access happens via PDO (Prepared Statements only) and only work with MySQL, since we use some custom functions (RAND, Hashing).
+
+See [Model class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/model.php) for further documentation.
+
+### View
+[Views](https://github.com/MatthiasWinzeler/scam/tree/master/app/views) are plain (we avoided using a template language to minimize the attack surface) old PHP templates that are rendered by the controller and receive a small set of variables.
 # No Javascript
 
 # Hiding sensitive data
