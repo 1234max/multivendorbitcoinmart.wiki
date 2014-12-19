@@ -39,19 +39,54 @@ See [Model class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/m
 
 ### View
 [Views](https://github.com/MatthiasWinzeler/scam/tree/master/app/views) are plain old PHP templates (we avoided using a template language to minimize the attack surface) that are rendered by the controller and receive a small set of variables.
-# No Javascript
 
-# Hiding sensitive data
-Ref to OWASP
-- Passwords
-- PKs
+# No javascript
+For obvious security reasons, javascript is not used on most dark net sites. The Tor Browser Bundle (an up-to-date Firefox with secure configuration and some extensions) thus disables javascript completely. 
+
+Developping for the modern web without javascript seems unhandy first, but for SCAM with its limited function set it was not a huge drawback. Especially since we could develop for up-to-date Firefox builds (that support the latest HTML & CSS features) as target platform, since almost all users in the dark net use it with the Tor Browser Bundle.
+
+To keep the market as user friendly as possible, we use the following strategy for each end user action:
+
+* HTML5 validation on the client side (in Views), for example:
+```
+<input type="number"
+       step="any"
+       name="price"
+       value="<?= floatval($product->price) ?>"
+       required="true"
+       min="0.0"
+       placeholder="0.1"
+       title="Price in bitcoin">
+```
+* Server side validation that is very strict and discards each request that did not respect the HTML5 client side validation:
+```
+public function update() {
+  # check for existence & format of input params
+  $this->accessDeniedUnless(isset($this->post['code']) && is_string($this->post['code']));
+  $this->accessDeniedUnless(isset($this->post['name']) && is_string($this->post['name']) && mb_strlen($this->post['name']) >= 3);
+  $this->accessDeniedUnless(isset($this->post['description']) && is_string($this->post['description']) && mb_strlen($this->post['description']) >= 0);
+  $this->accessDeniedUnless(isset($this->post['price']) && is_string($this->post['price']) && is_numeric($this->post['price']) && $this->post['price'] >= 0.0);
+  $this->accessDeniedUnless(isset($this->post['tags']) && is_string($this->post['tags']));
+
+  ....
+```
+
+# Hiding all internals
+Even when web application developpers respect most of the [OWASP guidelines](https://www.owasp.org/index.php/Top_10_2013-Top_10), they are often not so thoroughly when protecting the internal details of their applications. For example, Primary Keys are shown to the end user, what gives an attacker information about the internals (i.e. how old is a record) that are not necessary.
+
+For this reasons, we do not only protect sensitive information (like passwords hashed with BCRYPT, using the [backport of the new PHP5.5+ password functions](https://github.com/ircmaxell/password_compat)), but hide all internals to the end user. 
+
+Notable examples: 
+* Products are referenced by a unique code instead of their incrementing ID (needed for hidden products)
+* Vendor pages are referenced by a [hash of their username](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L13) (so they can't influence it)
+* All other primary keys or foreign keys are hidden ([concattenated with a session secret and then hashed](https://github.com/MatthiasWinzeler/scam/blob/eeb5929408e5c6514a1ed96e6fd7d6fdfdf4d679/app/model/shippingOption.php#L22))
+
+# Bitcoin
 
 # File upload
 
 # Captcha
 
 # PGP
-
-# Bitcoin
 
 # Admin interface
