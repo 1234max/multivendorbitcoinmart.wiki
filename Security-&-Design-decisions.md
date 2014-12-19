@@ -26,12 +26,12 @@ Core and entry point of the application is our [App class](https://github.com/Ma
 
 ### Controller
 The controllers contain the business logic by using the Model and render a PHP template:
-
+[![UML diagram of SCAM controller classes](https://github.com/MatthiasWinzeler/scam/wiki/images/controller-diagram.png)](https://github.com/MatthiasWinzeler/scam/wiki/images/controller-diagram.png)
 
 See [Controller class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/controller.php) for further documentation.
 
 ### Model
-[![UML diagram of model classes](https://github.com/MatthiasWinzeler/scam/wiki/images/model-diagram.png)](https://github.com/MatthiasWinzeler/scam/wiki/images/model-diagram.png)
+[![UML diagram of SCAM model classes](https://github.com/MatthiasWinzeler/scam/wiki/images/model-diagram.png)](https://github.com/MatthiasWinzeler/scam/wiki/images/model-diagram.png)
 
 Each model subclass corresponds to a database table and contains methods to work in an OOP-manner with the database entries. Database access happens via PDO (Prepared Statements only) and only work with MySQL, since we use some custom functions (RAND, Hashing).
 
