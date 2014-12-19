@@ -118,7 +118,7 @@ Since ImageMagick was already in place for the image upload, we reused it to gen
 How the captchas are generated ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/captcha.php#L71)):
 * Generating a new random captcha code
 * Positioning, skewing & rotating the letters randomly on the image
-* Randomly Distort the image (apply wave, implode & blur)
+* Randomly distort the image (apply wave, implode & blur)
 
 **We are not experts in captcha generation - although above mechanisms protect it from basic OCR programs, we assume a skilled attacker could crack the captchas easily. For production use, it should be improved** (at least some additional lines over the letters should be implemented, to avoid extracting the letters easily).
 
