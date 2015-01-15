@@ -144,7 +144,7 @@ It is used in the following places:
 * The PGP public key is shown on the vendor page
 * The field 'shipping info' is automatically encrypted with the vendor's public key when ordering a product
 
-PGP is not implemented, but could be done similar to the check used to prove the key possession ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L128)).
+PGP auth is not implemented, but could be done similar to the check used to prove the key possession ([Source code](https://github.com/MatthiasWinzeler/scam/blob/master/app/model/user.php#L128)).
 
 # Admin interface
 ![SCAM Admin auth](https://github.com/MatthiasWinzeler/scam/wiki/images/admin-auth.png)
