@@ -41,9 +41,9 @@ See [Model class](https://github.com/MatthiasWinzeler/scam/blob/master/app/lib/m
 [Views](https://github.com/MatthiasWinzeler/scam/tree/master/app/views) are plain old PHP templates (we avoided using a template language to minimize the attack surface) that are rendered by the controller and receive a small set of variables.
 
 # No javascript
-For obvious security reasons, javascript is not used on most dark net sites. The Tor Browser Bundle (an up-to-date Firefox with secure configuration and some extensions) thus disables javascript completely. 
+For obvious security reasons, javascript is not used on most hidden services. The Tor Browser Bundle (an up-to-date Firefox with secure configuration and some extensions) thus disables javascript completely. 
 
-Developping for the modern web without javascript seems unhandy first, but for SCAM with its limited function set it was not a huge drawback. Especially since we could develop for up-to-date Firefox builds (that support the latest HTML & CSS features) as target platform, because almost all users in the dark net use it with the Tor Browser Bundle.
+Developping for the modern web without javascript seems unhandy first, but for SCAM with its limited function set it was not a huge drawback. Especially since we could develop for up-to-date Firefox builds (that support the latest HTML & CSS features) as target platform, because almost all users on hidden services use the Tor Browser Bundle.
 
 To keep the market as user friendly as possible, we use the following strategy for each end user action:
 
