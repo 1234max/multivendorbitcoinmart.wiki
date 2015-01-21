@@ -1,5 +1,5 @@
 # PHP
-Building a dark net web application requires higher security measures than usual web applications: You are exposed to various kinds of (powerful) attackers that operate outside legal jurisdiction.
+Building a web application to run as hidden service requires higher security measures than usual web applications: You are exposed to various kinds of (powerful) attackers that operate outside legal jurisdiction.
 
 For this reason, reusing known components (i.e. web frameworks or parts thereof) is not a good idea: 
 With their big codebase, they show security vulnerabilites [sooner](http://www.cvedetails.com/vulnerability-list/vendor_id-12043/product_id-22568/Rubyonrails-Ruby-On-Rails.html) [or](http://www.cvedetails.com/vulnerability-list/vendor_id-11981/product_id-22402/Sensiolabs-Symfony.html) [later](http://www.cvedetails.com/vulnerability-list/vendor_id-45/product_id-19496/Apache-Myfaces.html). 
