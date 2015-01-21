@@ -1,4 +1,4 @@
-*CAUTION: SCAM is not ready to be used in production environments, especially not in security-critical environments like the Darknet. Some features are missing (see [[ToDo|Installation#todo]]), the Bitcoin integration was only tested using testnet (although it should work fine since there is no testnet-specific code) and further precautions should be taken when using the application productive:*
+*CAUTION: SCAM is not ready to be used in production environments, especially not in security-critical environments. Some features are missing (see [[ToDo|Installation#todo]]), the Bitcoin integration was only tested using testnet (although it should work fine since there is no testnet-specific code) and further precautions should be taken when using the application productive:*
 
 # Production environments
 ## LAMP
