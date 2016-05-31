@@ -84,8 +84,8 @@ Notable examples:
 * All other primary keys or foreign keys are hidden ([concattenated with a session secret and then hashed](https://github.com/1234max/MultiVendorBitcoinMart/blob/eeb5929408e5c6514a1ed96e6fd7d6fdfdf4d679/app/model/shippingOption.php#L22) - this also serves as CSRF protection)
 
 # Bitcoin
-![](https://i2.wp.com/1234max.co.uk/wp-content/uploads/2016/05/bitcoin.png?w=288&ssl=1)
-<img align="right" src="https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/bitcoin.png" alt="Diagram of MultiVendorBitcoinMart bitcoin integration">
+
+<img align="right" src="https://i2.wp.com/1234max.co.uk/wp-content/uploads/2016/05/bitcoin.png?w=288&ssl=1" alt="Diagram of MultiVendorBitcoinMart bitcoin integration">
 
 We integrated bitcoin payments using `bitcoind` that offers two interfaces:
 * the `blocknotify` hook of `bitcoind` runs MultiVendorBitcoinMart's [CLI script `block-notify`](https://github.com/1234max/MultiVendorBitcoinMart/blob/master/app/cli.php#L43), whenever a new bitcoin block was seen in the blockchain. MultiVendorBitcoinMart saves all transactions in this block in the database for later processal ([Source](https://github.com/1234max/MultiVendorBitcoinMart/blob/master/app/model/bitcoinTransaction.php#L6)).
