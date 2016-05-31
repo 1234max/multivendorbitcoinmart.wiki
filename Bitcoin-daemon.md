@@ -1,0 +1,2 @@
+## Bitcoin daemon
+MultiVendorBitcoinMart was developed using the bitcoin daemon locally. You do not want to do that (at least not because it's possible to correlate the uptime of the web page and the bitcoin peer). We don't have any experience with it and do not know the optimal solution, but such an architecture must be well-thought-out to not defeat the security of the complete system.
