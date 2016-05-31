@@ -1,6 +1,6 @@
-Welcome to the scam wiki!
+Welcome to the MultiVendorBitcoinMart wiki!
 
-[README](https://github.com/MatthiasWinzeler/scam)
+[README](https://github.com/1234max/MultiVendorBitcoinMart)
 
 [[Features|Features]]
 
