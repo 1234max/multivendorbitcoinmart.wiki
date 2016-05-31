@@ -25,6 +25,8 @@ Core and entry point of the application is our [App class](https://github.com/12
 * Dispatches to the controller, runs the action & handles errors
 
 ### Controller
+[![UML diagram of MultiVendorBitcoinMart model classes](https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/model-diagram.png)](https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/controller-diagram.png)
+
 The controllers contain the business logic by using the Model and render a PHP template:
 
 
