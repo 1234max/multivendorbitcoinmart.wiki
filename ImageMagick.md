@@ -1,3 +1,2 @@
-# ImageMagick
-
-Currently, the application invokes ImageMagick binaries directly as the same user (used for file upload and captcha generation). For higher security, consider modify the source (File upload, Captchas) to invoke the commands as a different user with less privileges.
+## ImageMagick
+Currently, the application invokes ImageMagick binaries directly as the same user (used for file upload and captcha generation). For higher security, consider modify the source ([File upload](https://github.com/1234max/MultiVendorBitcoinMart/blob/master/app/controller/products.php#L208), [Captchas](https://github.com/1234max/MultiVendorBitcoinMart/blob/master/app/model/captcha.php#L110)) to invoke the commands as a different user with less privileges.
