@@ -20,8 +20,7 @@ The used GnuPG-Library for PHP uses the current user's keyring for its actions. 
 The application was never tested to serve as a hidden service (although it should work fine). 
 Since running a hidden service requires an entirely different set of security mechanisms, only use it as a hidden service if you now what you're doing. Otherwise, it will quickly lower the security of the whole marketplace. 
 
-## Bitcoin daemon
-MultiVendorBitcoinMart was developed using the bitcoin daemon locally. You do not want to do that (at least not because it's possible to correlate the uptime of the web page and the bitcoin peer). We don't have any experience with it and do not know the optimal solution, but such an architecture must be well-thought-out to not defeat the security of the complete system.
+
 
 # ToDo
 Some features are missing and should be implemented before going productive:
