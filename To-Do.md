@@ -10,9 +10,6 @@ Use **phpbrew** to compile the packages (on a different system, you wouldn't wan
 * Pre-package the application on a different system and copy the package to the productive system, so you don't have to install the composer requirements on your productive host.
 * [Secure your MySQL installation](http://dev.mysql.com/doc/refman/5.0/en/mysql-secure-installation.html)
 
-## ImageMagick
-Currently, the application invokes ImageMagick binaries directly as the same user (used for file upload and captcha generation). For higher security, consider modify the source ([File upload](https://github.com/1234max/MultiVendorBitcoinMart/blob/master/app/controller/products.php#L208), [Captchas](https://github.com/1234max/MultiVendorBitcoinMart/blob/master/app/model/captcha.php#L110)) to invoke the commands as a different user with less privileges.
-
 # ToDo
 Some features are missing and should be implemented before going productive:
 
