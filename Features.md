@@ -2,7 +2,7 @@
 # Marketplace features
 ![Multi Vendor Bitcoin Market place picture](https://1234max.co.uk/wp-content/uploads/2016/05/som.png)
 
-MultiVendorBitcoinMart provides a basic set of marketplace features that allows vendors to sell their products and buyers to buy them:  
+Multi Vendor Bitcoin Market provides a basic set of marketplace features that allows vendors to sell their products and buyers to buy them:  
 
 **Registration, Profile & Login**
 ![MultiVendorBitcoinMart registration page](https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/registration.png)
@@ -17,12 +17,12 @@ MultiVendorBitcoinMart provides a basic set of marketplace features that allows 
 * Before he can create listings, he needs to set his BIP32 bitcoin key (see [[BIP32 hierarchical keys|Features#bip32-hierarchical-keys]])
 
 **Products & shipping options**
-![MultiVendorBitcoinMart product view](https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/products.png)
+![Multi Vendor Bitcoin Mart product view](https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/products.png)
 * Before creating products, a vendor needs to create at least one shipping option (with name & price)
 * He creates products (with name, description, price, image, shipping options, ...) that are hidden (only accessible with URL) or displayed immediately in the public listing.
 
 **Order lifecycle**
-![MultiVendorBitcoinMart order view](https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/order.png)
+![Multi Vendor Bitcoin Mart order view](https://github.com/1234max/MultiVendorBitcoinMart/wiki/images/order.png)
 * Buyers see all public listings on the frontpage and can sort & filter the products (searchable by 'tags' that can be defined on products)
 * Buyers can see the rating & feedbacks of vendors on the vendor pages
 * Before a buyer can order products, he needs to define a BIP32 public key in his profile (see [[BIP32 hierarchical keys|Features#bip32-hierarchical-keys]])
@@ -32,7 +32,7 @@ MultiVendorBitcoinMart provides a basic set of marketplace features that allows 
 * The vendor either accepts it (entering a payout address) or declines it (with an additional message), both with entering the profile PIN.
 * If accepted, a bitcoin multisig transaction for buyer, vendor and admin (2 of 3) is created for the order
 * The buyer now pays the required funds on the multisig address. MultiVendorBitcoinMart automatically picks up the payments  and sets the order to 'paid'
-* The vendor now ships the goods and marks the order as 'shipped' by (offline) signing the multisig transaction with its private key. He adds the partially signed transaction to the order. The shipping info is wiped at this moment.
+* The vendor now ships the goods and marks the order as 'shipped' by (off-line) signing the multisig transaction with its private key. He adds the partially signed transaction to the order. The shipping info is wiped at this moment.
 * The buyer receives the goods and marks the order as 'received' by (offline) signing the (partially signed) transaction. It is now a valid signed transaction which the buyer broadcasts to the bitcoin network. MultiVendorBitcoinMart automatically picks up the transaction and releases the funds to the vendor.
 * As soon as the order is paid, one of the parties can raise a dispute that an admin has to resolve (see [[Admin interface|Features#admin-interface]])
 
