@@ -1,5 +1,7 @@
 
 # Marketplace features
+![Multi Vendor Bitcoin Market place picture](https://1234max.co.uk/wp-content/uploads/2016/05/som.png)
+
 MultiVendorBitcoinMart provides a basic set of marketplace features that allows vendors to sell their products and buyers to buy them:  
 
 **Registration, Profile & Login**
