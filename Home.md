@@ -1,6 +1,6 @@
 Welcome to the MultiVendorBitcoinMart wiki!
 
-[README](https://github.com/1234max/MultiVendorBitcoinMart)
+[README](https://github.com/1234max/MultiVendorBitcoinMart/readme.md)
 
 [[Features|Features]]
 
