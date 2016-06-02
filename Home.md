@@ -8,7 +8,7 @@ Welcome to the MultiVendorBitcoinMart WIKI!
 
 *CAUTION: MultiVendorBitcoinMart as provided here is not 100% ready to be used in production environments, especially not in security-critical environments.You will need to contact us [emailing](mailto:mvbm@tor4.biz)
 
-For a production version please contact me [emailing](mailto:mvbm@1234max.com)
+For a production version please contact us [emailing](mailto:mvbm@1234max.com)
 
 # mvbm@tor4.biz
 
