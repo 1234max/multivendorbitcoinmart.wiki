@@ -37,11 +37,14 @@ clone repo from github (requires git):
 
 install dependencies using composer
 
-composer install
+    composer install
 
-install MySQL (add a dedicated user for MultiVendorBitcoinMart), then init database with the provided scripts:
+install MySQL (add a dedicated user for MultiVendorBitcoinMart)
 
-for sql_file in app/install/*.sql; do mysql -uroot -p < $sql_file; done
+Init database with the database script available at http://1234max.co.uk/:
+
+    cd app/install
+    mysql -uroot -p < dbinit.sql; done
 
 bitcoind
 
@@ -62,31 +65,33 @@ rpcconnect=127.0.0.1
 bitcoind will now notify MultiVendorBitcoinMart for every new block seen on testnet. MultiVendorBitcoinMart stores the received transactions of the block in the database for later handling (checking for payments etc.).
 This handling of transactions is done by another script that should be done periodically, i.e. with cron. Insert in your crontab:
 
+    crontab -e
+
 */10 * * * * /path/to/.phpbrew/php/php-5.4.34/bin/php /path/to/MultiVendorBitcoinMart/app/cli.php run
 
 Or run the script manually to check the transactions.
 
 Now run bitcoind:
 
-bitcoind
+    bitcoind
 
 Configuration
 
 Set the connection details for MySQL and bitcoind in app/config/config.php:
 
-define('BITCOIND_URL', 'http://bitcoinrpc:yourbitcoinpassword@127.0.0.1:28332');
-define('DB_HOST', '127.0.0.1');
-define('DB_NAME', 'MultiVendorBitcoinMart');
-define('DB_USER', 'your_mysql_user');
-define('DB_PASS', 'your_mysql_password');
+    define('BITCOIND_URL', 'http://bitcoinrpc:yourbitcoinpassword@127.0.0.1:28332');
+    define('DB_HOST', '127.0.0.1');
+    define('DB_NAME', 'MultiVendorBitcoinMart');
+    define('DB_USER', 'your_mysql user');
+    define('DB_PASS', 'your_mysql password');
 
-At last, you have to define the admin bitcoin BIP32 extended public key M/k'/0 (used for multisig transactions - you can use bip32.1234max.com) and a bitcoin address, whose private key you own (used for admin auth):
+At last, you have to define the admin bitcoin BIP32 extended public key M/k'/0 (used for multi signature transactions - you can use bip32.1234max.com) and a bitcoin address, whose private key you own (used for admin auth):
 
-php /path/to/MultiVendorBitcoinMart/app/cli.php set-admin <BIP32_Extended_Public_Key_M/k'/0> <bitcoin-address>
+    php /path/to/MultiVendorBitcoinMart/app/cli.php set-admin <BIP32_Extended_Public_Key_M/k'/0> <bitcoin-address>
 
 For example:
 
-php /path/to/MultiVendorBitcoinMart/app/cli.php set-admin xpub661MyMwAqRbcEbqhv4d3h7Ly1yLGH7PEYfdsnyT7aHMoJo5MFZxPmSku1qDSkYSz252ZDrkNYkwAeHcY5eEGvtw2JVJqYEr1m4Key77hUSu 1Mza1rMdL84coX4JBrzrGK9c612vsswcy9
+    php /path/to/MultiVendorBitcoinMart/app/cli.php set-admin xpub661MyMwAqRbcEbqhv4d3h7Ly1yLGH7PEYfdsnyT7aHMoJo5MFZxPmSku1qDSkYSz252ZDrkNYkwAeHcY5eEGvtw2JVJqYEr1m4Key77hUSu 1Mza1rMdL84coX4JBrzrGK9c612vsswcy9
 
 Now, you can run the server:
 
