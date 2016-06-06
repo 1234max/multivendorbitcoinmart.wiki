@@ -1,8 +1,9 @@
 Quickstart
 
-These instructions are only suited for a quick & dirty setup for developers!
+These instructions are only suited for a development setup !
 
 If you're planning to run it in a productive environment, please see Installation in the wiki.
+
 phpbrew (install php 5.4)
 
 install phpbrew itself:
@@ -51,8 +52,7 @@ bitcoind
 Install Bitcoind and modify the bitcoin.conf to contain at least:
 
 rpcuser=bitcoinrpc
-rpcpassword=set a password here
-# MultiVendorBitcoinMart is currently only tested on bitcoin testnet:
+rpcpassword=MultiVendorBitcoinMart
 testnet=1
 blocknotify=/path/to/.phpbrew/php/php-5.4.34/bin/php /path/to/MultiVendorBitcoinMart/app/cli.php block-notify %s
 server=1
@@ -82,8 +82,8 @@ Set the connection details for MySQL and bitcoind in app/config/config.php:
     define('BITCOIND_URL', 'http://bitcoinrpc:yourbitcoinpassword@127.0.0.1:28332');
     define('DB_HOST', '127.0.0.1');
     define('DB_NAME', 'MultiVendorBitcoinMart');
-    define('DB_USER', 'your_mysql user');
-    define('DB_PASS', 'your_mysql password');
+    define('DB_USER', 'MultiVendorBitcoinMart');
+    define('DB_PASS', 'your_mysql_password');
 
 At last, you have to define the admin bitcoin BIP32 extended public key M/k'/0 (used for multi signature transactions - you can use bip32.1234max.com) and a bitcoin address, whose private key you own (used for admin auth):
 
